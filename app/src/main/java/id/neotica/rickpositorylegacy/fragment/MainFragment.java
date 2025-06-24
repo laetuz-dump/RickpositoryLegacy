@@ -10,6 +10,9 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import java.util.ArrayList;
+import java.util.List;
 import javax.inject.Inject;
 import dagger.android.support.AndroidSupportInjection;
 import id.neotica.rickpositorylegacy.databinding.FragmentMainBinding;
@@ -18,8 +21,6 @@ public class MainFragment extends Fragment {
 
     @Inject
     ViewModelProvider.Factory viewModelFactory;
-
-    private MainFragmentViewModel viewModel;
 
     private FragmentMainBinding binding;
 
@@ -40,8 +41,7 @@ public class MainFragment extends Fragment {
     }
 
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         // Inflate the layout for this fragment
 
         binding = FragmentMainBinding.inflate(inflater, container, false);
@@ -59,11 +59,29 @@ public class MainFragment extends Fragment {
             // and DaggerAppComponent is generating correctly.
             return;
         }
-        viewModel = new ViewModelProvider(this, viewModelFactory).get(MainFragmentViewModel.class);
+
+        //ViewModel
+        MainFragmentViewModel viewModel = new ViewModelProvider(this, viewModelFactory).get(MainFragmentViewModel.class);
 
         viewModel.characters.observe(getViewLifecycleOwner(), charactersModel -> {
-            Log.d("MainFragment", "Characters loaded: " + (charactersModel != null ? "Data received" : "Null data"));
-            Log.d("MainFragment", "Characters loaded: " + (charactersModel.get(1).getName(). toString()));
+            binding.tvTwo.setText(charactersModel.get(1).getName());
+
+            if (!charactersModel.isEmpty()) {
+                List<String> characterName = new ArrayList<>();
+                for (int i = 0; i < charactersModel.size(); i++) {
+                    characterName.add(charactersModel.get(i).getName());
+                }
+                ArrayAdapter<String> arrayAdapter = new ArrayAdapter<>(
+                        requireContext(),
+                        androidx.transition.R.layout.support_simple_spinner_dropdown_item,
+                        characterName
+                );
+
+                binding.lvMain.setAdapter(arrayAdapter);
+            }
+//            binding.lvMain
+            Log.d("MainFragment", "Characters loaded: " + "Data received");
+            Log.d("MainFragment", "Characters loaded: " + (charactersModel.get(1).getName()));
             // Update your UI
         });
 

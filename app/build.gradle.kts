@@ -13,10 +13,19 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+        multiDexEnabled = true
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
+        debug {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
@@ -42,11 +51,13 @@ dependencies {
     implementation(libs.constraintlayout)
     implementation(libs.navigation.fragment)
     implementation(libs.navigation.ui)
-    // RxJava 3 (from previous step)
+    // RxJava 3
     implementation(libs.rxjava3.core)
     implementation(libs.rxjava3.android)
 
-    // Glide (from previous step)
+    implementation(libs.multidex)
+
+    // Glide
     implementation(libs.glide.runtime)
     annotationProcessor(libs.glide.compiler) // For Java projects. If using Kotlin, use 'kapt libs.glide.compiler'
 
@@ -66,7 +77,7 @@ dependencies {
     implementation(libs.okhttp.logging.interceptor) // Optional: For logging network requests and responses
 
 
-            testImplementation(libs.junit)
+    testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
 }

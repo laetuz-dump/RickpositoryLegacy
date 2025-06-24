@@ -1,6 +1,8 @@
 package id.neotica.rickpositorylegacy;
 
 import android.app.Application;
+import android.content.Context;
+import androidx.multidex.MultiDex;
 
 import javax.inject.Inject;
 
@@ -15,13 +17,17 @@ public class MyApp extends Application implements HasAndroidInjector {
     @Inject
     DispatchingAndroidInjector<Object> androidInjector; // Use Object here
 
-    private AppComponent appComponent;
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        MultiDex.install(this);
+    }
 
     @Override
     public void onCreate() {
         super.onCreate();
 
-        appComponent = DaggerAppComponent.builder()
+        AppComponent appComponent = DaggerAppComponent.builder()
                 .application(this)
                 .build();
         appComponent.inject(this);

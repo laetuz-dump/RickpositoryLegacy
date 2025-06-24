@@ -19,3 +19,6 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+-keep class okhttp3.internal.platform.* { *; }
+-keep interface okhttp3.internal.platform.* { *; }
+#-keep class okhttp3.internal.Platform { *; } # Explicitly keep the Platform class

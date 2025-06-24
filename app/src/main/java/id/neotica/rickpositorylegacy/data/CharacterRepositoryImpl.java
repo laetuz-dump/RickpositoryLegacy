@@ -4,7 +4,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import id.neotica.rickpositorylegacy.domain.CharacterApiResponse;
-import io.reactivex.rxjava3.core.Single;
+import io.reactivex.Single;
 
 @Singleton
 public class CharacterRepositoryImpl {
